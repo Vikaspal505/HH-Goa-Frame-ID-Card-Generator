@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-green: #164A2E;
+  --brand-gold: #F5C518;
+  --brand-pink: #E8198B;
+  --brand-black: #0A0A0A;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--brand-green);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--brand-green);
+  color: var(--brand-gold);
+  font-family: var(--font-space-mono), 'Courier New', monospace;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Hard drop shadow utility for text */
+.text-shadow-hard {
+  text-shadow: 2px 2px 0px #0A0A0A;
+}
+
+.text-shadow-hard-gold {
+  text-shadow: 2px 2px 0px #F5C518;
+}
+
+.text-shadow-hard-lg {
+  text-shadow: 3px 3px 0px #0A0A0A;
+}
+
+/* Goa badge */
+.goa-badge {
+  background-color: var(--brand-pink);
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 3px 3px 0px #0A0A0A;
+  transform: rotate(-6deg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-playfair), serif;
+  font-weight: 900;
+  user-select: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--brand-green);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-gold);
+  border-radius: 3px;
+}
+
+/* Drop zone */
+.dropzone-active {
+  border-color: var(--brand-gold) !important;
+  background-color: rgba(245, 197, 24, 0.08) !important;
+}
+
+/* Button base */
+.btn-gold {
+  background-color: var(--brand-gold);
+  color: var(--brand-black);
+  font-family: var(--font-space-mono), monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--brand-black);
+  box-shadow: 3px 3px 0px var(--brand-black);
+  transition: transform 0.1s, box-shadow 0.1s;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--brand-black);
+}
+.btn-gold:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--brand-black);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--brand-gold);
+  font-family: var(--font-space-mono), monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--brand-gold);
+  box-shadow: 3px 3px 0px var(--brand-gold);
+  transition: transform 0.1s, box-shadow 0.1s;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--brand-gold);
+}
+.btn-outline:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--brand-gold);
+}
+
+.btn-pink {
+  background-color: var(--brand-pink);
+  color: #fff;
+  font-family: var(--font-space-mono), monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--brand-black);
+  box-shadow: 3px 3px 0px var(--brand-black);
+  transition: transform 0.1s, box-shadow 0.1s;
+  cursor: pointer;
+}
+.btn-pink:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--brand-black);
+}
+.btn-pink:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--brand-black);
+}
+
+/* Gold border */
+.border-gold {
+  border: 2px solid var(--brand-gold);
+}
+
+/* Input style */
+.input-gold {
+  background-color: rgba(245, 197, 24, 0.05);
+  border: 2px solid var(--brand-gold);
+  color: var(--brand-gold);
+  font-family: var(--font-space-mono), monospace;
+  padding: 12px 16px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input-gold::placeholder {
+  color: rgba(245, 197, 24, 0.4);
+}
+.input-gold:focus {
+  border-color: var(--brand-gold);
+  box-shadow: 3px 3px 0px var(--brand-gold);
+}
+
+/* Toggle pills */
+.toggle-active {
+  background-color: var(--brand-gold);
+  color: var(--brand-black);
+}
+.toggle-inactive {
+  background-color: transparent;
+  color: var(--brand-gold);
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.35s ease forwards;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+/* Mobile responsive: stack the 3D landing to single column */
+@media (max-width: 768px) {
+  [data-layout="hero-grid"] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-layout="card-panel"] {
+    display: none !important;
+  }
+}
+
