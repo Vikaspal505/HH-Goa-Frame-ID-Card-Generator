@@ -48,7 +48,7 @@ export default function HomePage() {
     setStep('generating')
 
     // Generate standalone exports (everything except the main flow format)
-    const standalone = selectedFormats.filter(f => f !== 'idcard' && f !== 'pfp')
+    const standalone = selectedFormats.filter(f => f !== 'idcard')
     for (const formatId of standalone) {
       const preset = PRESETS.find(p => p.id === formatId)
       if (!preset) continue

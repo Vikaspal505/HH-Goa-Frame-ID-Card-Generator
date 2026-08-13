@@ -517,7 +517,7 @@ export async function drawIdCard(
   // Subtitle / Role field (builderTitle or stackRole)
   const finalRoleText = data.builderTitle || data.stackRole || 'Hacker'
   ctx.font = `600 24px 'Space Mono', monospace`
-  ctx.fillStyle = `${theme.nameText}99` // Muted subtitle color
+  ctx.fillStyle = `${theme.subText}99` // Muted subtitle color
   ctx.fillText(finalRoleText.toUpperCase(), W / 2, NAME_TOP + NAME_H - 45)
 
   // ══════════════════════════════════════════════════
